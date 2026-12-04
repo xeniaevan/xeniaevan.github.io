@@ -1141,4 +1141,52 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&/^#read-/
 })();
 </script>
 <script type="module" src="globe.js"></script>
+<div class="cm" id="cm" hidden role="dialog" aria-modal="true" aria-labelledby="cmT"><div class="cm-box">
+<button type="button" class="cm-x" id="cmX" aria-label="Close">✕</button>
+<p class="eyebrow" id="cmE">Get in touch</p><h3 id="cmT">Send Nitin a message</h3>
+<form id="cmF"><label>Your name<input id="cmN" required autocomplete="name"></label>
+<label>Your email<input id="cmM" type="email" required autocomplete="email"></label>
+<label>Message<textarea id="cmB" rows="4" required></textarea></label>
+<p class="cm-hint">Choose how to send it. Your email opens with everything filled in; just press Send.</p>
+<div class="cm-btns"><button class="btn" type="submit" data-via="gmail">Send with Gmail</button><button class="btn line" type="submit" data-via="outlook">Send with Outlook.com</button><button class="btn line" type="submit" data-via="app">Use my email app</button></div></form>
+<p class="cm-alt">Or email directly: <b id="cmAddr"></b> <button type="button" class="cm-copy" id="cmC">Copy</button></p>
+</div></div>
+<style>
+.cm{position:fixed;inset:0;z-index:9999;background:rgba(4,24,18,.72);display:flex;align-items:center;justify-content:center;padding:16px}.cm[hidden]{display:none}
+.cm-box{position:relative;background:#fffdf6;color:#1d1a14;border-radius:18px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:28px 26px;box-shadow:0 30px 80px rgba(0,0,0,.45);border-top:4px solid #c9a227}
+.cm-box h3{margin:4px 0 16px;color:#0b3d2e;font-size:1.5rem}.cm-x{position:absolute;top:12px;right:14px;border:0;background:none;font-size:1.3rem;cursor:pointer;color:#555}
+.cm-box label{display:block;font-size:.85rem;font-weight:600;color:#3d382d;margin-bottom:12px}.cm-box input,.cm-box textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:10px 12px;border:1px solid #cdbf98;border-radius:10px;font:inherit;font-weight:400;background:#fff}
+.cm-box input:focus,.cm-box textarea:focus{outline:2px solid #c9a227;border-color:#c9a227}.cm-hint{font-size:.82rem;color:#6b6558;margin:4px 0 12px}
+.cm-btns{display:flex;flex-wrap:wrap;gap:8px}.cm-btns .btn{flex:1 1 140px;justify-content:center;text-align:center;cursor:pointer}
+.cm-alt{font-size:.85rem;color:#4f4a40;margin:16px 0 0;border-top:1px solid #eadfc2;padding-top:12px}.cm-copy{border:1px solid #c9a227;background:#fff;border-radius:20px;padding:3px 12px;cursor:pointer;margin-left:6px;font-size:.8rem}
+.cm-box .btn.line{color:#0b3d2e;border-color:#0b3d2e}
+</style>
+<script>
+(function(){
+var ADDR='immortalnitin@gmail.com';
+var m=document.getElementById('cm'),f=document.getElementById('cmF'),sub='',last=null;
+document.getElementById('cmAddr').textContent=ADDR;
+var PRE={'Speaking enquiry':'Hi Nitin, I would like to invite you to speak at ','Speaking invitation':'Hi Nitin, I would like to invite you to speak at ','Mentoring':'Hi Nitin, I would like to book a mentoring call. A little about me: ','Workshop':'Hi Nitin, I would like to plan a workshop for my team. ','Advisory':'Hi Nitin, I would like to talk about advisory support for ','Book waitlist':'Hi Nitin, please add me to the waitlist for your book.','Newsletter: The Bridge':'Hi Nitin, please add me to The Bridge, your monthly letter.'};
+function open(s,email){sub=s||'Hello from your website';last=document.activeElement;
+ document.getElementById('cmT').textContent={'Book waitlist':'Join the book waitlist','Newsletter: The Bridge':'Subscribe to The Bridge'}[sub]||'Send Nitin a message';
+ document.getElementById('cmE').textContent=sub;var b=document.getElementById('cmB');b.value=PRE[sub]||'';if(email)document.getElementById('cmM').value=email;
+ m.hidden=false;setTimeout(function(){document.getElementById('cmN').focus()},30)}
+function close(){m.hidden=true;if(last&&last.focus)last.focus()}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="mailto:"],a[href="#newsForm"]');if(!a)return;e.preventDefault();
+ var h=a.getAttribute('href');if(h==='#newsForm'){open('Book waitlist');return}var q=h.split('?subject=')[1];open(q?decodeURIComponent(q.split('&')[0]):'')},true);
+document.addEventListener('submit',function(e){if(e.target.id!=='newsForm')return;e.preventDefault();e.stopImmediatePropagation();var i=e.target.querySelector('input[type=email]');open('Newsletter: The Bridge',i?i.value:'')},true);
+document.getElementById('cmX').addEventListener('click',close);m.addEventListener('click',function(e){if(e.target===m)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden)close()});
+var via='gmail';f.querySelectorAll('[data-via]').forEach(function(b){b.addEventListener('click',function(){via=b.getAttribute('data-via')})});
+f.addEventListener('submit',function(e){e.preventDefault();
+ var body=document.getElementById('cmB').value+'\n\n'+document.getElementById('cmN').value+'\n'+document.getElementById('cmM').value;
+ var s=encodeURIComponent(sub),bd=encodeURIComponent(body),u;
+ if(via==='gmail')u='https://mail.google.com/mail/?view=cm&fs=1&to='+ADDR+'&su='+s+'&body='+bd;
+ else if(via==='outlook')u='https://outlook.live.com/mail/0/deeplink/compose?to='+ADDR+'&subject='+s+'&body='+bd;
+ if(u){window.open(u,'_blank','noopener')}else{location.href='mailto:'+ADDR+'?subject='+s+'&body='+bd}
+ f.insertAdjacentHTML('afterend','<p class="cm-hint" style="margin-top:12px"><b>Your email is ready in the new tab. Press Send there.</b> Thank you!</p>')});
+document.getElementById('cmC').addEventListener('click',function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(ADDR):Promise.reject()).then(function(){b.textContent='Copied ✓'},function(){b.textContent='Select & copy'})});
+})();
+</script>
+
 </body></html>
