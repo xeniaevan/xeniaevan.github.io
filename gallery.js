@@ -22,6 +22,50 @@ window.GALLERY = [
   "tag": "Real photo"
  },
  {
+  "type": "photo",
+  "src": "at-sea-4.jpg",
+  "caption": "Sunset over the tanker's main deck",
+  "category": "At sea",
+  "wide": true,
+  "tag": "Real photo"
+ },
+ {
+  "type": "photo",
+  "src": "at-sea-1.jpg",
+  "caption": "Rescue boat in the water, another ship on the horizon",
+  "category": "At sea",
+  "tag": "Real photo"
+ },
+ {
+  "type": "photo",
+  "src": "at-sea-2.jpg",
+  "caption": "Rescue boat heading back to the ship",
+  "category": "At sea",
+  "tag": "Real photo"
+ },
+ {
+  "type": "photo",
+  "src": "at-sea-3.jpg",
+  "caption": "Crew in the rescue boat, open sea all around",
+  "category": "At sea",
+  "tag": "Real photo"
+ },
+ {
+  "type": "photo",
+  "src": "at-sea-5.jpg",
+  "caption": "Another day ends at sea",
+  "category": "At sea",
+  "tag": "Real photo"
+ },
+ {
+  "type": "photo",
+  "src": "at-sea-6.jpg",
+  "caption": "Landfall: a coastal village seen from the ship",
+  "category": "At sea",
+  "wide": true,
+  "tag": "Real photo"
+ },
+ {
   "type": "video",
   "src": "voyage-reel.mp4",
   "poster": "the-leap.jpg",
@@ -29,71 +73,5 @@ window.GALLERY = [
   "category": "The story",
   "wide": true,
   "tag": "Film"
- },
- {
-  "type": "photo",
-  "src": "chief-engineer.jpg",
-  "caption": "The Chief Engineer who encouraged me to make the switch",
-  "category": "The switch",
-  "tag": "AI illustration"
- },
- {
-  "type": "photo",
-  "src": "tanker.jpg",
-  "caption": "Crude oil tankers, Aframax & Suezmax",
-  "category": "At sea",
-  "tag": "AI illustration"
- },
- {
-  "type": "photo",
-  "src": "channel-breakdown.jpg",
-  "caption": "Main engine breakdown, English Channel",
-  "category": "At sea",
-  "tag": "AI illustration"
- },
- {
-  "type": "photo",
-  "src": "red-sea.jpg",
-  "caption": "Piracy attack, Red Sea, 2010",
-  "category": "At sea",
-  "tag": "AI illustration"
- },
- {
-  "type": "photo",
-  "src": "party-at-sea.jpg",
-  "caption": "Parties at sea",
-  "category": "At sea",
-  "tag": "AI illustration"
- },
- {
-  "type": "video",
-  "src": "engine-room.mp4",
-  "poster": "engine-room.jpg",
-  "caption": "The engine room",
-  "category": "At sea",
-  "tag": "Motion"
- },
- {
-  "type": "photo",
-  "src": "the-leap.jpg",
-  "caption": "The bridge: stepping ashore in 2014",
-  "category": "The switch",
-  "tag": "AI-generated image"
- },
- {
-  "type": "video",
-  "src": "ai-ocean.mp4",
-  "poster": "ai-ocean.jpg",
-  "caption": "The AI room",
-  "category": "Today",
-  "tag": "Motion"
- },
- {
-  "type": "photo",
-  "src": "ports-scrapbook.jpg",
-  "caption": "Ports of call in 20+ countries",
-  "category": "At sea",
-  "wide": true,
-  "tag": "AI illustration"
  }
 ];
