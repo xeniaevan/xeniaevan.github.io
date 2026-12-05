@@ -125,6 +125,21 @@ window.NAVI_KB = [
  },
  {
   "k": [
+   "award",
+   "awards",
+   "honour",
+   "honours",
+   "honor",
+   "recognition",
+   "commendation",
+   "champion",
+   "piracy",
+   "pirates"
+  ],
+  "a": "Two honours from different stages of the voyage. After the 2010 piracy attack on his tanker Jag Layak in the Red Sea, The Great Eastern Shipping Co. commended Nitin (16 January 2010) for 'exemplary courage and dependability in crisis situation on board Jag Layak'. In 2026 he was named OI Champion, FIFA 2026 at WPP, receiving a hand-beaded Coca-Cola bottle with his name woven into it. Both are pictured in Chapters I and V of the story."
+ },
+ {
+  "k": [
    "education",
    "study",
    "studied",
