@@ -65,15 +65,6 @@ window.GALLERY = [
   "wide": true,
   "tag": "Real photo"
  },
- {
-  "type": "video",
-  "src": "voyage-reel.mp4",
-  "poster": "the-leap.jpg",
-  "caption": "The voyage in 45 seconds",
-  "category": "The story",
-  "wide": true,
-  "tag": "Film"
- },
  {"type":"photo","src":"honour-ges-2010.jpg","caption":"Commendation from The Great Eastern Shipping Co. for courage and dependability during the Red Sea piracy attack on Jag Layak, 2010","category":"Honours","tag":"2010"},
  {"type":"photo","src":"honour-oi-champion.jpg","caption":"Named OI Champion, FIFA 2026 at WPP","category":"Honours","tag":"2026"},
  {"type":"photo","src":"honour-oi-trophy.jpg","caption":"The OI Champion award: a hand-beaded Coca-Cola bottle with my name on it","category":"Honours","tag":"2026"}
